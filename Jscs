@@ -1,0 +1,256 @@
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // --- CONFIGURATION DU SCENARIO ---
+    const scriptData = {
+        DEPART: {
+            message: "Bonjour ! 👋 Je suis votre guide virtuel de l’Histoire des Mathématiciens. Voulez-vous explorer les grandes figures qui ont construit les mathématiques ?",
+            choices: [
+                { label: "Maths de l’Antiquité", next: "ANTIQUITE" },
+                { label: "Moyen Âge & Monde Arabe", next: "MOYENAGE" },
+                { label: "Renaissance", next: "RENAISSANCE" },
+                { label: "Époque Moderne", next: "MODERNE" },
+                { label: "Maths Contemporaines", next: "CONTEMPORAIN" }
+            ]
+        },
+
+        // --- ANTIQUITÉ ---
+        ANTIQUITE: {
+            message:
+                "📜 <strong>Antiquité</strong> — Les fondations des mathématiques :<br><br>" +
+                "🔹 <strong>Euclide</strong> : Père de la géométrie, auteur des *Éléments*.<br>" +
+                "🔹 <strong>Pythagore</strong> : Théorème mondialement connu. <br>" +
+                "🔹 <strong>Archimède</strong> : Génie du calcul, des volumes, et du levier.<br><br>" +
+                "Ces savants ont posé les bases encore utilisées aujourd’hui.",
+            choices: [
+                { label: "Archimède ?", next: "ARCHIMEDE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        ARCHIMEDE: {
+            message:
+                "⚙️ <strong>Archimède</strong> (287–212 av. J.-C.)<br>" +
+                "Inventeur, physicien et mathématicien exceptionnel.<br><br>" +
+                "➡️ Calcul précis du nombre π<br>" +
+                "➡️ Découverte de la poussée d’Archimède<br>" +
+                "➡️ Méthodes préfigurant le calcul intégral",
+            choices: [
+                { label: "Autres savants anciens", next: "ANTIQUITE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        // --- MOYEN AGE ---
+        MOYENAGE: {
+            message:
+                "🌙 <strong>Monde Arabe & Moyen Âge</strong><br><br>" +
+                "🔹 <strong>Al-Khwarizmi</strong> : Père de l’algèbre (mot *algorithme* vient de son nom).<br>" +
+                "🔹 Développement de la trigonométrie.<br>" +
+                "🔹 Transmission des savoirs grecs vers l’Europe.<br><br>" +
+                "Une période essentielle pour l’évolution des mathématiques.",
+            choices: [
+                { label: "Al-Khwarizmi ?", next: "ALKHWARIZMI" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        ALKHWARIZMI: {
+            message:
+                "📘 <strong>Al-Khwarizmi</strong> (IXe siècle)<br><br>" +
+                "➡️ Premier traité d’algèbre<br>" +
+                "➡️ Méthodes de résolution d’équations<br>" +
+                "➡️ Travaux astronomiques majeurs<br><br>" +
+                "C’est grâce à lui que nous utilisons les chiffres arabes et les algorithmes modernes.",
+            choices: [
+                { label: "Retour au Moyen Âge", next: "MOYENAGE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        // --- RENAISSANCE ---
+        RENAISSANCE: {
+            message:
+                "🎨 <strong>Renaissance</strong><br><br>" +
+                "🔹 <strong>Fibonacci</strong> : Suite célèbre, diffusion des chiffres arabes.<br>" +
+                "🔹 <strong>Cardan</strong> et <strong>Tartaglia</strong> : Résolution des équations du 3ᵉ degré.<br>" +
+                "🔹 Développement de la perspective et de la géométrie appliquée.<br><br>" +
+                "Une période où les mathématiques redeviennent créatives.",
+            choices: [
+                { label: "Suite de Fibonacci ?", next: "FIBONACCI" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        FIBONACCI: {
+            message:
+                "🐚 <strong>Fibonacci</strong> (1170–1250)<br><br>" +
+                "➡️ Étudie la croissance des populations de lapins<br>" +
+                "➡️ Donne naissance à la suite : 1, 1, 2, 3, 5, 8, 13, ...<br>" +
+                "➡️ Cette suite apparaît dans la nature, l’art et l’architecture",
+            choices: [
+                { label: "Retour Renaissance", next: "RENAISSANCE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        // --- ÉPOQUE MODERNE ---
+        MODERNE: {
+            message:
+                "📘 <strong>Époque moderne</strong> (XVIIᵉ – XIXᵉ siècle)<br><br>" +
+                "🔹 <strong>Newton</strong> & <strong>Leibniz</strong> : Calcul différentiel et intégral.<br>" +
+                "🔹 <strong>Gauss</strong> : Le Prince des mathématiques.<br>" +
+                "🔹 <strong>Euler</strong> : Immense productivité, formules fondamentales.<br><br>" +
+                "Les mathématiques explosent dans toutes les directions.",
+            choices: [
+                { label: "Gauss ?", next: "GAUSS" },
+                { label: "Euler ?", next: "EULER" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        GAUSS: {
+            message:
+                "📐 <strong>Carl Friedrich Gauss</strong> (1777–1855)<br><br>" +
+                "➡️ Loi normale (courbe en cloche)<br>" +
+                "➡️ Théorème fondamental de l’algèbre<br>" +
+                "➡️ Travaux fondateurs en arithmétique, géométrie, astronomie<br>",
+            choices: [
+                { label: "Retour Moderne", next: "MODERNE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        EULER: {
+            message:
+                "🔢 <strong>Leonhard Euler</strong> (1707–1783)<br><br>" +
+                "➡️ Formule e^{iπ} + 1 = 0 (chef-d’œuvre mathématique)<br>" +
+                "➡️ Graphes (ponts de Königsberg)<br>" +
+                "➡️ Nombres complexes, fonctions, constantes<br>",
+            choices: [
+                { label: "Retour Moderne", next: "MODERNE" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        // --- CONTEMPORAIN ---
+        CONTEMPORAIN: {
+            message:
+                "🧠 <strong>Mathématiques contemporaines</strong> (XXᵉ – XXIᵉ siècle)<br><br>" +
+                "🔹 <strong>Alan Turing</strong> : Fondements de l’informatique.<br>" +
+                "🔹 <strong>Emmy Noether</strong> : Algèbre moderne et symétries.<br>" +
+                "🔹 <strong>Grothendieck</strong> : Révolution en géométrie algébrique.<br><br>" +
+                "Les maths évoluent encore plus vite aujourd’hui.",
+            choices: [
+                { label: "Alan Turing ?", next: "TURING" },
+                { label: "Emmy Noether ?", next: "NOETHER" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        TURING: {
+            message:
+                "💻 <strong>Alan Turing</strong> (1912–1954)<br><br>" +
+                "➡️ Inventeur de la machine de Turing<br>" +
+                "➡️ Fondateur de l’informatique théorique<br>" +
+                "➡️ Décryptage d’Enigma durant la Seconde Guerre mondiale",
+            choices: [
+                { label: "Retour Contemporain", next: "CONTEMPORAIN" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        },
+
+        NOETHER: {
+            message:
+                "✒️ <strong>Emmy Noether</strong> (1882–1935)<br><br>" +
+                "➡️ Travaux révolutionnaires en algèbre moderne<br>" +
+                "➡️ Théorème de Noether : lien entre symétries et lois physiques<br>" +
+                "➡️ Inspiration pour les mathématiciens modernes",
+            choices: [
+                { label: "Retour Contemporain", next: "CONTEMPORAIN" },
+                { label: "Retour au début", next: "DEPART" }
+            ]
+        }
+    };
+
+    // --- ÉLÉMENTS DOM ---
+    const chatMessages = document.getElementById('chatMessages');
+    const chatControls = document.getElementById('chatControls');
+
+    // --- FONCTIONS D'INTERFACE ---
+
+    const scrollToBottom = () => {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    };
+
+    const appendMessage = (text, sender) => {
+        const div = document.createElement('div');
+        div.classList.add('message', sender);
+        div.innerHTML = text;
+        chatMessages.appendChild(div);
+        scrollToBottom();
+    };
+
+    const showTypingIndicator = () => {
+        const div = document.createElement('div');
+        div.classList.add('typing-indicator');
+        div.id = 'typingIndicator';
+        div.innerHTML = `
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        `;
+        chatMessages.appendChild(div);
+        scrollToBottom();
+    };
+
+    const removeTypingIndicator = () => {
+        const indicator = document.getElementById('typingIndicator');
+        if (indicator) indicator.remove();
+    };
+
+    const showChoices = (choices) => {
+        chatControls.innerHTML = '';
+        choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.classList.add('choice-chip');
+            btn.textContent = choice.label;
+            btn.addEventListener('click', () => {
+                handleUserChoice(choice.label, choice.next);
+            });
+            chatControls.appendChild(btn);
+        });
+    };
+
+    // --- LOGIQUE ---
+
+    const handleUserChoice = (label, nextStepKey) => {
+        chatControls.innerHTML = '';
+        appendMessage(label, 'user');
+        gotoStep(nextStepKey);
+    };
+
+    const gotoStep = (stepKey) => {
+        const stepData = scriptData[stepKey];
+        if (!stepData) return;
+
+        showTypingIndicator();
+
+        const delay = Math.random() * 500 + 500;
+
+        setTimeout(() => {
+            removeTypingIndicator();
+            appendMessage(stepData.message, 'bot');
+
+            setTimeout(() => {
+                showChoices(stepData.choices);
+                scrollToBottom();
+            }, 300);
+
+        }, delay);
+    };
+
+    // --- DEMARRAGE ---
+    setTimeout(() => {
+        gotoStep('DEPART');
+    }, 500);
+});
