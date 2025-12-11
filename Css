@@ -1,0 +1,190 @@
+/* ------------------------------
+   STYLE GLOBAL — Ambiance Historique
+-----------------------------------*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #f6f1e7; /* Parchemin léger */
+    color: #2e2e2e;
+}
+
+/* ------------------------------
+   PAGE HEADER
+-----------------------------------*/
+
+.page-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #4a4a7d, #2e2e4f);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.page-header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.page-header .subtitle {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ------------------------------
+   MASCOTTE FLOTTANTE
+-----------------------------------*/
+
+.floating-mascot {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 120px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Petite animation de flottement */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* ------------------------------
+   CHAT WINDOW
+-----------------------------------*/
+
+.chat-window {
+    width: 90%;
+    max-width: 500px;
+    margin: 60px auto 40px auto;
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    border: 2px solid #d8c9a6; /* rappel parchemin */
+}
+
+/* Header du chatbot */
+.chat-header {
+    background: #4a4a7d;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-header h3 {
+    margin: 0;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chat-header .icon {
+    width: 22px;
+    fill: white;
+}
+
+/* Zone des messages */
+.chat-messages {
+    padding: 20px;
+    height: 350px;
+    overflow-y: auto;
+    background: #faf7f2;
+}
+
+/* Message bot */
+.message-bot {
+    background: #ece6d9;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    width: fit-content;
+    max-width: 90%;
+    border-left: 4px solid #6b5e4b;
+}
+
+/* Message utilisateur */
+.message-user {
+    background: #4a4a7d;
+    color: white;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    width: fit-content;
+    max-width: 90%;
+    margin-left: auto;
+}
+
+/* Zone des boutons */
+.chat-controls {
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f1e9d7;
+    border-top: 1px solid #d3c4a6;
+}
+
+/* Boutons */
+.choice-btn {
+    flex: 1 1 calc(50% - 10px);
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: #4a4a7d;
+    color: white;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.choice-btn:hover {
+    background: #34345a;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------
+   FOOTER
+-----------------------------------*/
+
+.page-footer {
+    text-align: center;
+    padding: 25px;
+    background: #2e2e4f;
+    color: white;
+    margin-top: 60px;
+}
+
+.footer-avatar {
+    width: 70px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 3px solid #d8c9a6;
+}
+
+.footer-text {
+    font-size: 15px;
+}
+
+/* ------------------------------
+   SCROLLBAR PERSONNALISÉE
+-----------------------------------*/
+
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #b09d7c;
+    border-radius: 10px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: #f7f3eb;
+}
